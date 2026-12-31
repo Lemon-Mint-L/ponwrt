@@ -63,6 +63,7 @@ jobs:
           key: ponwrt-dl-airoha-${{ hashFiles('feeds.conf.default', 'configs/*.config') }}
           restore-keys: |
             ponwrt-dl-airoha-
+          save-always: true
 
       - name: Install feeds
         run: |
@@ -94,6 +95,7 @@ jobs:
           key: ponwrt-ccache-${{ matrix.target }}-${{ github.sha }}
           restore-keys: |
             ponwrt-ccache-${{ matrix.target }}-
+          save-always: true
 
       - name: Download sources
         run: make download -j"$(nproc)"
